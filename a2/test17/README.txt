@@ -1,0 +1,1 @@
+KimIELTS A2 Listening Test 17. Upload entire a2/test17 folder. The shared A2 receiver URL is in config.js. Verify Google Sheets logging after deployment. Answer key, scripts and evidence are in data.js.
