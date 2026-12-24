@@ -112,6 +112,36 @@ button{border:0;border-radius:10px;padding:13px 20px;font-size:15px;font-weight:
 select#studentClass:invalid{color:#929BAA!important;font-weight:400!important}
 select#studentClass option{color:#172639!important;font-weight:400!important}
 </style>
+<style id="kim-b1-compact-audio-style">
+/* KimIELTS B1 COMPACT ONE-ROW PLAYER — 2026-12-24 */
+.kim-player-root{display:flex!important;align-items:center!important;gap:10px!important;padding:7px 12px!important;border-top-width:2px!important;border-radius:12px!important;margin:9px 0 12px!important;min-height:50px!important;flex-wrap:nowrap!important;max-width:100%!important;overflow:hidden!important}
+.kim-player-root>.kim-audio-heading{display:none!important}
+.kim-player-root>.kim-cambridge-controls{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;gap:7px!important;margin:0!important}
+.kim-player-root button.kim-skip{width:34px!important;height:34px!important}
+.kim-player-root button.kim-skip svg{width:17px!important;height:17px!important}
+.kim-player-root button.kim-skip span{font-size:8px!important}
+.kim-player-root button.kim-toggle{width:39px!important;height:39px!important}
+.kim-player-root button.kim-toggle svg{width:19px!important;height:19px!important}
+.kim-player-root>.kim-cambridge-progress{display:flex!important;flex:1 1 auto!important;width:auto!important;min-width:75px!important;gap:5px!important;margin:0!important}
+.kim-player-root .kim-cambridge-time{font-size:11px!important;min-width:32px!important}
+.kim-player-root>.kim-cambridge-footer{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important;padding:0!important}
+.kim-player-root .kim-cambridge-volume{gap:5px!important}
+.kim-player-root input.kim-volume{width:65px!important}
+.kim-player-root>.kim-cambridge-error:empty{display:none!important}
+.kim-player-root>.kim-cambridge-error:not(:empty){position:absolute;top:100%;right:0;background:#fff4f4;padding:3px 8px;z-index:5}
+@media(max-width:650px){
+.kim-player-root{gap:5px!important;padding:5px 7px!important;min-height:42px!important}
+.kim-player-root>.kim-cambridge-controls{gap:4px!important}
+.kim-player-root button.kim-skip{width:28px!important;height:28px!important}
+.kim-player-root button.kim-skip svg{width:14px!important;height:14px!important}
+.kim-player-root button.kim-toggle{width:33px!important;height:33px!important}
+.kim-player-root button.kim-toggle svg{width:16px!important;height:16px!important}
+.kim-player-root .kim-cambridge-time{font-size:10px!important;min-width:27px!important}
+.kim-player-root>.kim-cambridge-progress{min-width:55px!important;gap:3px!important}
+.kim-player-root>.kim-cambridge-footer .kim-volume{display:none!important}
+.kim-player-root>.kim-cambridge-footer .kim-cambridge-volume svg{width:15px!important;height:15px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><img src="../../images/logo_banner.png" alt="Anh ngữ Ms. Kim"></div></header>
@@ -644,7 +674,7 @@ function submitResult(){
   form.method='POST';form.action=RESULT_ENDPOINT;form.target='resultSenderFrame';form.style.display='none';
   const input=document.createElement('input');
   input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);
-  form.appendChild(input);document.body.appendChild(form);form.submit();
+  form.appendChild(input);document.body.appendChild(form);form.submit();window.kimB1ResetAudioAfterSubmit?.();
 
   submissionLocked=true;
   const btn=document.getElementById('submitBtn');
@@ -753,6 +783,16 @@ function resetTest(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
+</script>
+
+<script id="kim-b1-reset-audio-on-submit">
+/* Restore Play icon and timeline to 00:00 only after a SUBMIT action is started. */
+window.kimB1ResetAudioAfterSubmit=function(){
+  var audio=document.querySelector('.kim-player-root audio')||document.querySelector('audio');
+  if(!audio)return;
+  try{audio.pause();audio.currentTime=0;}catch(e){console.warn('Could not reset audio',e);}
+  audio.dispatchEvent(new Event('timeupdate'));
+};
 </script>
 </body>
 </html>

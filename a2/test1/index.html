@@ -275,6 +275,54 @@ footer {
 
 
 </style>
+
+<style id="kim-a2-compact-audio-20261224">
+/* KimIELTS A2 compact audio: same single-row layout as approved B1. */
+.kim-sticky-audio{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:9px!important;min-height:50px!important;padding:7px 11px!important;
+ border-top-width:2px!important;border-radius:12px!important;margin:9px 0 12px!important;
+ position:sticky!important;max-width:100%!important;box-sizing:border-box!important;
+}
+.kim-sticky-audio>.kim-audio-heading{display:none!important}
+.kim-sticky-audio>.kim-cambridge-controls{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:flex-start!important;gap:6px!important;margin:0!important
+}
+.kim-sticky-audio .kim-skip{width:34px!important;height:34px!important}
+.kim-sticky-audio .kim-skip svg{width:16px!important;height:16px!important}
+.kim-sticky-audio .kim-skip span{font-size:8px!important}
+.kim-sticky-audio .kim-toggle{width:39px!important;height:39px!important}
+.kim-sticky-audio .kim-toggle svg{width:19px!important;height:19px!important}
+.kim-sticky-audio>.kim-cambridge-progress{
+ display:flex!important;flex:1 1 auto!important;width:auto!important;
+ min-width:62px!important;gap:5px!important;margin:0!important
+}
+.kim-sticky-audio>.kim-cambridge-progress input[type=range]{min-width:15px!important}
+.kim-sticky-audio .kim-cambridge-time{font-size:11px!important;min-width:32px!important}
+.kim-sticky-audio>.kim-cambridge-footer{
+ display:flex!important;align-items:center!important;flex:0 0 auto!important;
+ margin:0!important;padding:0!important
+}
+.kim-sticky-audio .kim-cambridge-volume{gap:5px!important}
+.kim-sticky-audio .kim-cambridge-volume input[type=range]{width:62px!important}
+.kim-sticky-audio>.kim-cambridge-error:empty{display:none!important}
+.kim-sticky-audio>.kim-cambridge-error:not(:empty){
+ position:absolute;top:100%;right:0;background:#fff4f4;padding:3px 8px;z-index:5
+}
+@media(max-width:650px){
+ .kim-sticky-audio{gap:4px!important;padding:5px 6px!important;min-height:42px!important}
+ .kim-sticky-audio>.kim-cambridge-controls{gap:3px!important}
+ .kim-sticky-audio .kim-skip{width:28px!important;height:28px!important}
+ .kim-sticky-audio .kim-skip svg{width:14px!important;height:14px!important}
+ .kim-sticky-audio .kim-toggle{width:33px!important;height:33px!important}
+ .kim-sticky-audio .kim-toggle svg{width:16px!important;height:16px!important}
+ .kim-sticky-audio .kim-cambridge-time{font-size:10px!important;min-width:27px!important}
+ .kim-sticky-audio>.kim-cambridge-progress{min-width:45px!important;gap:3px!important}
+ .kim-sticky-audio>.kim-cambridge-footer .kim-cambridge-volume input[type=range]{display:none!important}
+ .kim-sticky-audio>.kim-cambridge-footer .kim-cambridge-volume svg{width:15px!important;height:15px!important}
+}
+</style>
 </head>
 <body>
 <header class="brand-header"><img class="brand-logo" src="logo-banner.png" alt="Anh ngữ Ms. Kim — Key to IELTS Mastery"></header>
@@ -821,7 +869,7 @@ function sendResultToTeacher(payload){
 
     form.appendChild(input);
     document.body.appendChild(form);
-    form.submit();
+    form.submit();window.kimA2ResetAudioAfterSubmit?.();
 
     status.className="submit-status ok";
     status.textContent="✓ Result submitted to teacher";
@@ -970,4 +1018,14 @@ formatScripts();
 })();
 </script>
 
+
+<script id="kim-a2-reset-audio-after-submit-20261224">
+/* On a valid SUBMIT RESULT action: pause, seek to 00:00, show Play button. */
+window.kimA2ResetAudioAfterSubmit=function(){
+ const audio=document.querySelector('.kim-sticky-audio audio')||document.querySelector('audio');
+ if(!audio)return;
+ try{audio.pause();audio.currentTime=0;}catch(err){console.warn('Audio reset unavailable',err);}
+ audio.dispatchEvent(new Event('timeupdate'));
+};
+</script>
 </body></html>
