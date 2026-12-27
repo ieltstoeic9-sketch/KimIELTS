@@ -16,6 +16,10 @@ h1,h2{color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .button{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700}
 .button:hover{background:var(--red)}
+.type-card{display:block;color:inherit;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.type-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.type-card .button{margin-top:8px}
+.type-card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .back{display:inline-block;margin-bottom:16px;color:var(--navy);font-weight:700;text-decoration:none}
 .coming{color:var(--muted);font-style:italic;margin-top:18px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
@@ -30,12 +34,32 @@ h1,h2{color:var(--navy)}
 <p>IELTS Academic practice materials.</p>
 <p class="coming">Coming soon</p>
 </section>
-<section class="grid">
-<div class="card">
-<h2>PRE-IELTS</h2>
-<p>Foundation practice for learners preparing for IELTS Academic.</p>
-<a class="button" href="pre-ielts/">PRE-IELTS</a>
-</div>
+<section class="grid" aria-label="IELTS Listening question types">
+<a class="card type-card" href="listening/gap-filling/">
+<h2>Gap Filling</h2>
+<p>Complete the missing words or information in the listening tasks.</p>
+<span class="button">Practise Gap Filling</span>
+</a>
+<a class="card type-card" href="listening/map-labeling/">
+<h2>Map Labeling</h2>
+<p>Identify locations and label places on a map or plan.</p>
+<span class="button">Practise Map Labeling</span>
+</a>
+<a class="card type-card" href="listening/multiple-choice/">
+<h2>Multiple Choice</h2>
+<p>Listen for key information and choose the correct answer.</p>
+<span class="button">Practise Multiple Choice</span>
+</a>
+<a class="card type-card" href="listening/flow-chart/">
+<h2>Flow Chart</h2>
+<p>Complete the stages or missing information in a process.</p>
+<span class="button">Practise Flow Chart</span>
+</a>
+<a class="card type-card" href="listening/matching/">
+<h2>Matching</h2>
+<p>Match people, places, ideas or information based on what you hear.</p>
+<span class="button">Practise Matching</span>
+</a>
 </section>
 </main>
 </body>
