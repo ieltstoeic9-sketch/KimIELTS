@@ -14,14 +14,25 @@ main{max-width:1050px;margin:30px auto;padding:0 20px 60px}
 .hero,.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.06);border-top:4px solid var(--navy);margin-bottom:22px}
 h1,h2{color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.type-section{margin:0 0 30px}
-.type-section>h2{font-size:22px;margin:0 0 12px}
+.type-section{margin:0 0 18px}
+.type-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;background:#fff;border:0;border-top:4px solid var(--navy);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.06);text-align:left;color:var(--text);cursor:pointer;font:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.type-toggle:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.type-toggle:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.type-toggle-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.type-title{font-size:21px;font-weight:700;color:var(--navy)}
+.type-description{font-size:14px;line-height:1.4}
+.type-toggle-action{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;padding:10px 14px;background:var(--navy);border-radius:9px;color:#fff;font-size:13px;font-weight:700}
+.chevron{font-size:19px;line-height:12px;transition:transform .18s ease}
+.type-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.practice-panel{margin-top:10px;padding:18px;background:#fff;border:1px solid #dce2eb;border-radius:14px;box-shadow:0 5px 18px rgba(0,0,0,.04)}
+.practice-panel[hidden]{display:none}
+.practice-panel-heading{margin:0 0 13px;color:var(--navy);font-weight:700;font-size:14px}
 .practice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.practice-card{display:flex;align-items:center;justify-content:center;min-height:76px;padding:14px 10px;background:#fff;border:1px solid #dce2eb;border-top:3px solid var(--navy);border-radius:12px;color:var(--navy);font-weight:700;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.04);transition:transform .18s ease,box-shadow .18s ease}
-.practice-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.09);border-top-color:var(--red)}
+.practice-card{display:flex;align-items:center;justify-content:center;min-height:66px;padding:12px 8px;background:#f8f9fc;border:1px solid #dce2eb;border-top:3px solid var(--navy);border-radius:10px;color:var(--navy);font-weight:700;text-align:center;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.practice-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.09);border-top-color:var(--red);background:#fff}
 .practice-card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:850px){.practice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.type-toggle{align-items:flex-start;flex-direction:column;padding:18px}.type-toggle-action{align-self:flex-start}.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .button{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700}
 .button:hover{background:var(--red)}
 .type-card{display:block;color:inherit;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
@@ -40,10 +51,17 @@ h1,h2{color:var(--navy)}
 <h1>IELTS ACADEMIC</h1>
 <p>IELTS Academic practice materials.</p>
 </section>
-<section class="type-section" aria-label="Gap Filling practices">
-<h2>Gap Filling</h2>
-<p>Complete the missing words or information in the listening tasks.</p>
-<div class="practice-grid">
+<section class="type-section" data-type-section="gap-filling">
+<button class="type-toggle" type="button" aria-expanded="false" aria-controls="practice-list-gap-filling">
+  <span class="type-toggle-copy">
+    <span class="type-title">Gap Filling</span>
+    <span class="type-description">Complete the missing words or information in the listening tasks.</span>
+  </span>
+  <span class="type-toggle-action">Practise Gap Filling <span class="chevron" aria-hidden="true">⌄</span></span>
+</button>
+<div class="practice-panel" id="practice-list-gap-filling" hidden>
+  <div class="practice-panel-heading">Gap Filling · Choose a practice</div>
+  <div class="practice-grid">
 <a class="practice-card" href="listening/gap-filling/practice1/">PRACTICE 1</a>
 <a class="practice-card" href="listening/gap-filling/practice2/">PRACTICE 2</a>
 <a class="practice-card" href="listening/gap-filling/practice3/">PRACTICE 3</a>
@@ -54,12 +72,20 @@ h1,h2{color:var(--navy)}
 <a class="practice-card" href="listening/gap-filling/practice8/">PRACTICE 8</a>
 <a class="practice-card" href="listening/gap-filling/practice9/">PRACTICE 9</a>
 <a class="practice-card" href="listening/gap-filling/practice10/">PRACTICE 10</a>
+  </div>
 </div>
 </section>
-<section class="type-section" aria-label="Map Labeling practices">
-<h2>Map Labeling</h2>
-<p>Identify locations and label places on a map or plan.</p>
-<div class="practice-grid">
+<section class="type-section" data-type-section="map-labeling">
+<button class="type-toggle" type="button" aria-expanded="false" aria-controls="practice-list-map-labeling">
+  <span class="type-toggle-copy">
+    <span class="type-title">Map Labeling</span>
+    <span class="type-description">Identify locations and label places on a map or plan.</span>
+  </span>
+  <span class="type-toggle-action">Practise Map Labeling <span class="chevron" aria-hidden="true">⌄</span></span>
+</button>
+<div class="practice-panel" id="practice-list-map-labeling" hidden>
+  <div class="practice-panel-heading">Map Labeling · Choose a practice</div>
+  <div class="practice-grid">
 <a class="practice-card" href="listening/map-labeling/practice1/">PRACTICE 1</a>
 <a class="practice-card" href="listening/map-labeling/practice2/">PRACTICE 2</a>
 <a class="practice-card" href="listening/map-labeling/practice3/">PRACTICE 3</a>
@@ -70,12 +96,20 @@ h1,h2{color:var(--navy)}
 <a class="practice-card" href="listening/map-labeling/practice8/">PRACTICE 8</a>
 <a class="practice-card" href="listening/map-labeling/practice9/">PRACTICE 9</a>
 <a class="practice-card" href="listening/map-labeling/practice10/">PRACTICE 10</a>
+  </div>
 </div>
 </section>
-<section class="type-section" aria-label="Multiple Choice practices">
-<h2>Multiple Choice</h2>
-<p>Listen for key information and choose the correct answer.</p>
-<div class="practice-grid">
+<section class="type-section" data-type-section="multiple-choice">
+<button class="type-toggle" type="button" aria-expanded="false" aria-controls="practice-list-multiple-choice">
+  <span class="type-toggle-copy">
+    <span class="type-title">Multiple Choice</span>
+    <span class="type-description">Listen for key information and choose the correct answer.</span>
+  </span>
+  <span class="type-toggle-action">Practise Multiple Choice <span class="chevron" aria-hidden="true">⌄</span></span>
+</button>
+<div class="practice-panel" id="practice-list-multiple-choice" hidden>
+  <div class="practice-panel-heading">Multiple Choice · Choose a practice</div>
+  <div class="practice-grid">
 <a class="practice-card" href="listening/multiple-choice/practice1/">PRACTICE 1</a>
 <a class="practice-card" href="listening/multiple-choice/practice2/">PRACTICE 2</a>
 <a class="practice-card" href="listening/multiple-choice/practice3/">PRACTICE 3</a>
@@ -86,12 +120,20 @@ h1,h2{color:var(--navy)}
 <a class="practice-card" href="listening/multiple-choice/practice8/">PRACTICE 8</a>
 <a class="practice-card" href="listening/multiple-choice/practice9/">PRACTICE 9</a>
 <a class="practice-card" href="listening/multiple-choice/practice10/">PRACTICE 10</a>
+  </div>
 </div>
 </section>
-<section class="type-section" aria-label="Flow Chart practices">
-<h2>Flow Chart</h2>
-<p>Complete the stages or missing information in a process.</p>
-<div class="practice-grid">
+<section class="type-section" data-type-section="flow-chart">
+<button class="type-toggle" type="button" aria-expanded="false" aria-controls="practice-list-flow-chart">
+  <span class="type-toggle-copy">
+    <span class="type-title">Flow Chart</span>
+    <span class="type-description">Complete the stages or missing information in a process.</span>
+  </span>
+  <span class="type-toggle-action">Practise Flow Chart <span class="chevron" aria-hidden="true">⌄</span></span>
+</button>
+<div class="practice-panel" id="practice-list-flow-chart" hidden>
+  <div class="practice-panel-heading">Flow Chart · Choose a practice</div>
+  <div class="practice-grid">
 <a class="practice-card" href="listening/flow-chart/practice1/">PRACTICE 1</a>
 <a class="practice-card" href="listening/flow-chart/practice2/">PRACTICE 2</a>
 <a class="practice-card" href="listening/flow-chart/practice3/">PRACTICE 3</a>
@@ -102,12 +144,20 @@ h1,h2{color:var(--navy)}
 <a class="practice-card" href="listening/flow-chart/practice8/">PRACTICE 8</a>
 <a class="practice-card" href="listening/flow-chart/practice9/">PRACTICE 9</a>
 <a class="practice-card" href="listening/flow-chart/practice10/">PRACTICE 10</a>
+  </div>
 </div>
 </section>
-<section class="type-section" aria-label="Matching practices">
-<h2>Matching</h2>
-<p>Match people, places, ideas or information based on what you hear.</p>
-<div class="practice-grid">
+<section class="type-section" data-type-section="matching">
+<button class="type-toggle" type="button" aria-expanded="false" aria-controls="practice-list-matching">
+  <span class="type-toggle-copy">
+    <span class="type-title">Matching</span>
+    <span class="type-description">Match people, places, ideas or information based on what you hear.</span>
+  </span>
+  <span class="type-toggle-action">Practise Matching <span class="chevron" aria-hidden="true">⌄</span></span>
+</button>
+<div class="practice-panel" id="practice-list-matching" hidden>
+  <div class="practice-panel-heading">Matching · Choose a practice</div>
+  <div class="practice-grid">
 <a class="practice-card" href="listening/matching/practice1/">PRACTICE 1</a>
 <a class="practice-card" href="listening/matching/practice2/">PRACTICE 2</a>
 <a class="practice-card" href="listening/matching/practice3/">PRACTICE 3</a>
@@ -118,8 +168,28 @@ h1,h2{color:var(--navy)}
 <a class="practice-card" href="listening/matching/practice8/">PRACTICE 8</a>
 <a class="practice-card" href="listening/matching/practice9/">PRACTICE 9</a>
 <a class="practice-card" href="listening/matching/practice10/">PRACTICE 10</a>
+  </div>
 </div>
 </section>
 </main>
+
+<script>
+document.querySelectorAll(".type-toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const wasOpen = button.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll(".type-toggle").forEach(other => {
+      other.setAttribute("aria-expanded", "false");
+      const panel = document.getElementById(other.getAttribute("aria-controls"));
+      if (panel) panel.hidden = true;
+    });
+    if (!wasOpen) {
+      button.setAttribute("aria-expanded", "true");
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      if (panel) panel.hidden = false;
+    }
+  });
+});
+</script>
+
 </body>
 </html>
